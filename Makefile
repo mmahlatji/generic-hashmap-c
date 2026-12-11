@@ -7,7 +7,7 @@ INCLUDE := include
 SRC     := src
 
 LIB_OBJ := $(BUILD)/hashmap.o
-EXAMPLES := main string_keys struct_keys resize_demo
+EXAMPLES := int_keys string_keys struct_keys resize_demo
 
 .PHONY: all run examples check clean
 
@@ -19,8 +19,8 @@ $(BUILD):
 $(LIB_OBJ): $(SRC)/hashmap.c $(INCLUDE)/hashmap.h | $(BUILD)
 	$(CC) $(CFLAGS) -I$(INCLUDE) -c -o $@ $(SRC)/hashmap.c
 
-$(BUILD)/main: $(SRC)/main.c $(LIB_OBJ) | $(BUILD)
-	$(CC) $(CFLAGS) -I$(INCLUDE) -o $@ $(SRC)/main.c $(LIB_OBJ)
+$(BUILD)/int_keys: examples/int_keys.c $(LIB_OBJ) | $(BUILD)
+	$(CC) $(CFLAGS) -I$(INCLUDE) -o $@ examples/int_keys.c $(LIB_OBJ)
 
 $(BUILD)/string_keys: examples/string_keys.c $(LIB_OBJ) | $(BUILD)
 	$(CC) $(CFLAGS) -I$(INCLUDE) -o $@ examples/string_keys.c $(LIB_OBJ)
@@ -31,14 +31,14 @@ $(BUILD)/struct_keys: examples/struct_keys.c $(LIB_OBJ) | $(BUILD)
 $(BUILD)/resize_demo: examples/resize_demo.c $(LIB_OBJ) | $(BUILD)
 	$(CC) $(CFLAGS) -I$(INCLUDE) -o $@ examples/resize_demo.c $(LIB_OBJ)
 
-run: $(BUILD)/main
-	./$(BUILD)/main
+run: $(BUILD)/int_keys
+	./$(BUILD)/int_keys
 
 examples: $(EXAMPLES:%=$(BUILD)/%)
 	@for ex in $(EXAMPLES); do echo "=== $$ex ==="; ./$(BUILD)/$$ex; done
 
-$(BUILD)/check_main: $(SRC)/main.c $(SRC)/hashmap.c | $(BUILD)
-	$(CC) $(CFLAGS) $(SANFLAGS) -I$(INCLUDE) -o $@ $(SRC)/main.c $(SRC)/hashmap.c
+$(BUILD)/check_int_keys: examples/int_keys.c $(SRC)/hashmap.c | $(BUILD)
+	$(CC) $(CFLAGS) $(SANFLAGS) -I$(INCLUDE) -o $@ examples/int_keys.c $(SRC)/hashmap.c
 
 $(BUILD)/check_string_keys: examples/string_keys.c $(SRC)/hashmap.c | $(BUILD)
 	$(CC) $(CFLAGS) $(SANFLAGS) -I$(INCLUDE) -o $@ examples/string_keys.c $(SRC)/hashmap.c

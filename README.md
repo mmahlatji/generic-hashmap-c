@@ -34,7 +34,7 @@ copies. Pass any value for now.
 
 ```sh
 make            # build all examples into build/
-make run        # build + run src/main.c (integer keys)
+make run        # build + run examples/int_keys.c
 make examples   # build + run every example
 make check      # build + run under ASan/UBSan
 make clean      # remove build/
@@ -42,7 +42,7 @@ make clean      # remove build/
 
 ## Examples
 
-- `src/main.c` — integer keys: put/get, overwrite, remove, and resize.
+- `examples/int_keys.c` — integer keys: put/get, overwrite, remove, and resize.
 - `examples/string_keys.c` — string keys: a word-frequency counter.
 - `examples/struct_keys.c` — struct keys: hashing/equality over struct fields.
 - `examples/resize_demo.c` — growth, tombstone compaction, and shrink, with stats.
